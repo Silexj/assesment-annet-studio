@@ -14,12 +14,20 @@
     <form class="task-form" id="task-form">
       <label for="task-input">Новая задача</label>
       <div class="task-form-controls">
-        <input id="task-input" name="task" type="text" autocomplete="off" placeholder="Что нужно сделать?">
+        <input id="task-input" name="task" type="text" autocomplete="off" placeholder="Что нужно сделать?" required>
         <button class="add-button" type="submit">Добавить</button>
       </div>
     </form>
 
     <div class="task-area">
+      <div class="task-toolbar">
+        <div class="task-filters" role="group" aria-label="Фильтр задач">
+          <button type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" data-filter="active" aria-pressed="false">Активные</button>
+          <button type="button" data-filter="completed" aria-pressed="false">Готовые</button>
+        </div>
+        <p class="task-summary" id="task-summary" role="status">Выполнено 0 из 0</p>
+      </div>
       <p class="empty-state" id="empty-state">Пока нет задач</p>
       <ul class="task-list" id="task-list" aria-label="Задачи" hidden></ul>
       <p class="storage-status" id="storage-status" role="status"></p>
@@ -32,8 +40,23 @@
         <input type="checkbox">
         <span class="task-text"></span>
       </label>
-      <button class="delete-button" type="button">Удалить</button>
+      <div class="task-actions">
+        <button class="edit-button" type="button">Изменить</button>
+        <button class="delete-button" type="button">Удалить</button>
+      </div>
     </li>
   </template>
+
+  <dialog class="edit-dialog" id="edit-dialog" aria-labelledby="edit-title">
+    <h2 id="edit-title">Изменить задачу</h2>
+    <form class="task-form" id="edit-form">
+      <label for="edit-input">Название задачи</label>
+      <input id="edit-input" type="text" autocomplete="off" required autofocus>
+      <div class="dialog-actions">
+        <button class="cancel-button" id="cancel-edit" type="button">Отмена</button>
+        <button class="add-button" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>
