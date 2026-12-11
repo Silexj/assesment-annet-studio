@@ -1,0 +1,11 @@
+{
+  "name": "annet-studio-todo",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}
